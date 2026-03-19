@@ -4597,7 +4597,7 @@ msgstr "Fel uppstod på servern."
 #. Default: "We apologize for the inconvenience, but you don't have permissions on this resource."
 #: components/theme/Forbidden/Forbidden
 msgid "We apologize for the inconvenience, but you don't have permissions on this resource."
-msgstr "Behörighet saknas för denna resurls."
+msgstr "Behörighet saknas för denna resurs."
 
 #. Default: "The"
 #: components/manage/Widgets/RecurrenceWidget/WeekdayOfTheMonthIndexField
