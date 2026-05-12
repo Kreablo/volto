@@ -4918,6 +4918,21 @@ msgstr "dra {type} block"
 msgid "email"
 msgstr "Måste innehålla gilting epostadress (finemang@example.com)"
 
+#. Default: "{startDate} from {startTime}"
+#: components/theme/View/EventDatesInfo
+msgid "event-from-time"
+msgstr "{startDate} från {startTime}"
+
+#. Default: "{startDate} from {startTime} to {endTime}"
+#: components/theme/View/EventDatesInfo
+msgid "event-from-to-time"
+msgstr "{startDate} från {startTime} till {endTime}"
+
+#. Default: "to {endDate}"
+#: components/theme/View/EventDatesInfo
+msgid "event-to-date"
+msgstr " till {endDate}"
+
 #. Default: "All dates"
 #: components/theme/EventDetails/EventDetails
 msgid "event_alldates"
