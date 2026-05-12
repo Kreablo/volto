@@ -6,7 +6,33 @@ import {
   flattenScales,
   addSubpathPrefix,
 } from '@plone/volto/helpers/Url/Url';
-import { forwardRef } from 'react';
+import { forwardRef, useRef, useState, useEffect } from 'react';
+import ResizeObserver from 'resize-observer-polyfill';
+
+const WidthDummy = () => {
+  const ref = useRef(null);
+  const [width, setWidth] = useState(null);
+
+  useEffect(() => {
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect && entry.contentRect.width !== width) {
+          setWidth(entry.contentRect.width);
+        }
+      }
+    });
+    const current = ref.current;
+    if (current !== null) {
+      observer.observe(current);
+    }
+    return () => {
+      if (current !== null) {
+        observer.disconnect();
+      }
+    };
+  }, [ref, width]);
+  return [width, <div ref={ref} style={{ width: '100%', height: 0 }} />];
+};
 
 /**
  * Image component
@@ -33,6 +59,7 @@ const Image = forwardRef(({
   const siteImageScales = site?.['plone.image_scales'] || {};
 
   if (!item && !src) return null;
+  const [target_width, widthdummy] = WidthDummy();
 
   // TypeScript hints for editor autocomplete :)
   /** @type {React.ImgHTMLAttributes<HTMLImageElement>} */
@@ -88,23 +115,24 @@ const Image = forwardRef(({
         .join(', ');
 
       let sizes = '100vw';
-      let defSize = undefined;
-      const width = imageProps.width ?? image.width;
+      const width = imageProps.width ?? target_width;
 
       if (width) {
         try {
           const w = Number.parseInt(width);
-          let src = null;
+          let selected_scales = null;
           for (let i = sortedScales.length - 1; i >= 0 ; i--) {
             const scale = sortedScales[i];
             if (scale.width >= w) {
-              src = scale.download;
+              selected_scales = scale;
             } else {
               break;
             }
           }
-          if (src !== null) {
-            attrs.src = `${flattenToAppURL(basePath)}/${src}`;
+          if (selected_scales !== null) {
+            attrs.src = `${flattenToAppURL(basePath)}/${selected_scales.download}`;
+            attrs.width = selected_scales.width;
+            attrs.height = selected_scales.height;
           }
           sizes = `(max-width: ${w}px) 100vw, ${w}px`;
         } catch (e) {
@@ -125,7 +153,7 @@ const Image = forwardRef(({
     attrs.fetchpriority = 'high';
   }
 
-  return <img {...attrs} alt={alt} ref={ref} {...imageProps} />;
+  return <>{widthdummy}<img {...attrs} alt={alt} ref={ref} {...imageProps} /></>;
 });
 
 Image.propTypes = {
