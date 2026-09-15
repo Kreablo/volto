@@ -3675,7 +3675,7 @@ msgstr "Webbplatskarta"
 #. Default: "Size: {size}"
 #: components/theme/View/ImageView
 msgid "Size: {size}"
-msgstr "Storlel: {size}"
+msgstr "Storlek: {size}"
 
 #. Default: "Small"
 #: components/manage/Widgets/ImageSizeWidget
