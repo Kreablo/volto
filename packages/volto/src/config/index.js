@@ -188,6 +188,7 @@ let config = {
       tabletBreakpoint: 768,
       defaultContainerWidth: 1200,
     },
+    imageUploadPlugins: [], // ({  }) => JSX.Element)
   },
   experimental: {
     addBlockButton: {

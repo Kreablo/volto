@@ -44,6 +44,11 @@ interface PlateSettings {
   block: PlateConfig;
 }
 
+export interface ImageUploadPluginProps {
+  handleUpload: (eventOrFile: Event | File) => void;
+  subrequestId: string;
+}
+
 export interface SettingsConfig {
   [key: string]: unknown;
   host: string;
@@ -124,4 +129,5 @@ export interface SettingsConfig {
   cssLayers: string[];
   hideBreadcrumbs: string[]; // Content types for which to hide breadcrumbs
   plate: PlateSettings | Record<string, never>;
+  imageUploadPlugins: ((props: ImageUploadPluginProps) => JSX.Element)[];
 }
