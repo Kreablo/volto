@@ -96,6 +96,10 @@ const Image = forwardRef(({
     attrs.width = image.width;
     attrs.height = image.height;
 
+    attrs.src = `${flattenToAppURL(basePath)}/${image.download}`;
+    attrs.width = image.width;
+    attrs.height = image.height;
+
     if (!isSvg && image.scales && Object.keys(image.scales).length > 0) {
       const sortedScales = Object.values({
         ...image.scales,
