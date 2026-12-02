@@ -432,6 +432,7 @@ const UnconnectedImageInput = (props) => {
                       </Button>
                     </Button.Group>
                   )}
+                  {config.settings.imageUploadPlugins.map((Plugin, index) => <Plugin key={index} handleUpload={handleUpload} subrequestId={props.block || requestId} />)}
                 </div>
                 {linkEditor.anchorNode && (
                   <linkEditor.LinkEditor

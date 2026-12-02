@@ -5,15 +5,15 @@ import { ConfigData } from '.';
 type apiExpandersType =
   | { match: string; GET_CONTENT: string[] }
   | {
-      match: string;
-      GET_CONTENT: string[];
-      querystring:
-        | { [key: string]: string }
-        | ((
-            config,
-            querystring: { config: ConfigData; querystring: object },
-          ) => { [key: string]: string });
-    };
+    match: string;
+    GET_CONTENT: string[];
+    querystring:
+    | { [key: string]: string }
+    | ((
+      config,
+      querystring: { config: ConfigData; querystring: object },
+    ) => { [key: string]: string });
+  };
 
 type styleClassNameExtendersType = ({
   block,
@@ -26,6 +26,11 @@ type styleClassNameExtendersType = ({
   data: BlocksFormData;
   classNames: string[];
 }) => string[];
+
+export interface ImageUploadPluginProps {
+  handleUpload: (eventOrFile: Event | File) => void;
+  subrequestId: string;
+}
 
 export interface SettingsConfig {
   [key: string]: unknown;
@@ -106,4 +111,6 @@ export interface SettingsConfig {
     titleAndSiteTitleSeparator: string;
   };
   cssLayers: string[];
+
+  imageUploadPlugins: ((props: ImageUploadPluginProps) => JSX.Element)[];
 }
