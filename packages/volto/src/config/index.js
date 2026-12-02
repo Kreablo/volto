@@ -180,6 +180,7 @@ let config = {
       includeSiteTitle: false,
       titleAndSiteTitleSeparator: '-',
     },
+    imageUploadPlugins: [], // ({  }) => JSX.Element)
   },
   experimental: {
     addBlockButton: {
