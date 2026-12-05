@@ -1,4 +1,4 @@
-const chalk = require('chalk');
+const chalk = require('chalk').default;
 
 module.exports = function (opts) {
   const t = opts.types;
