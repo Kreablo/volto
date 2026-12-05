@@ -44,10 +44,15 @@ const _no_cache: (querystring: string) => boolean = (querystring) => {
  */
 export function searchContent(url: string, options: Record<string, any>, subrequest: string | null = null): ThunkAction<Promise<any>, any, any, Action> {
   let queryArray: string[] = [];
+  const ost = 'SearchableText' in options ? options.SearchableText : null;
   options = pickBy(
     options,
     (value) => value !== undefined && value !== null && value !== '',
   );
+  if (ost === '') {
+    /* Always pick SearchableText */
+    options.SearchableText = ost;
+  }
   const arrayOptions = pickBy(options, (item) => isArray(item));
 
   queryArray = concat(
