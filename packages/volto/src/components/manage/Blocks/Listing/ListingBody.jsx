@@ -81,6 +81,7 @@ const ListingBody = withQuerystringResults((props) => {
     const sort_order = it.sort_order;
     const sort_on = it.sort_on;
     const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
     listingItems.forEach((item, index) => {
       const recurrence = item.recurrence;

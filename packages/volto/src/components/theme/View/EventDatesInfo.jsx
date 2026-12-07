@@ -23,7 +23,8 @@ const messages = defineMessages({
   },
 });
 
-export const datesForDisplay = (start, end, moment) => {
+export const datesForDisplay = (start, end, moment, fmt = {}) => {
+  const format = {date: 'll', time: 'LT', ...fmt}
   const mStart = moment(start);
   const mEnd = moment(end);
   if (!mStart.isValid() || !mEnd.isValid()) {
@@ -31,34 +32,36 @@ export const datesForDisplay = (start, end, moment) => {
   }
   const sameDay = mStart.isSame(mEnd, 'day');
   const sameTime = mStart.isSame(mEnd, 'minute');
+  const _cap = (s) => s.at(0).toLocaleUpperCase() + s.slice(1);
   return {
     sameDay,
     sameTime,
     mStart,
     mEnd,
-    startDate: mStart.format('ll'),
-    startTime: mStart.format('LT'),
-    endDate: mEnd.format('ll'),
-    endTime: mEnd.format('LT'),
+    startDate: _cap(mStart.format(format.date)),
+    startTime: mStart.format(format.time),
+    endDate: mEnd.format(format.date),
+    endTime: mEnd.format(format.time),
   };
 };
 
-const When_ = ({ start, end, whole_day, open_end, moment: momentlib, recurrence, rrule }) => {
+const When_ = ({ start, end, whole_day, open_end, moment: momentlib, recurrence, rrule, format }) => {
   const lang = useSelector((state) => state.intl.locale);
   const intl = useIntl();
 
   const moment = momentlib.default;
   moment.locale(toBackendLang(lang));
 
-  const datesInfo = datesForDisplay(start, end, moment);
+  const datesInfo = datesForDisplay(start, end, moment, format);
   if (!datesInfo) {
     return;
   }
   const { rrulestr } = rrule;
   const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const rule = recurrence ? rrulestr(recurrence, { unfold: true, forceset: true }) : null;
   const upcoming = rule?.after(today);
-  const startDate = (recurrence && upcoming) ? moment(upcoming).format('ll') : datesInfo.startDate;
+  const startDate = (recurrence && upcoming) ? datesForDisplay(upcoming, end, moment, format).startDate : datesInfo.startDate;
   // TODO I18N INTL
   return (
     <p
@@ -137,6 +140,7 @@ export const Recurrence_ = ({
   moment: momentlib,
   rrule,
   end,
+  format,
 }) => {
   const moment = momentlib.default;
   const now = new Date();
@@ -174,7 +178,7 @@ export const Recurrence_ = ({
     <List>
       {rule
         .all()
-        .map((date) => datesForDisplay(date, undefined, moment))
+        .map((date) => datesForDisplay(date, undefined, moment, format))
         .map(setDateClass)
         .map((date, index) => <ListItem key={index} className={date.className}>{date.startDate}</ListItem>)
       }
